@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Rasa - Es Teh Qoe & Telur Gulung</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* Cover Section */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://lh3.googleusercontent.com/d/17mIOukBq_EoLIya_2YOx43aNCuN6NnKl') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+        }
+
+        .cover-content {
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        .cover-content h4 {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .cover-content h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: #f8fafc;
+            margin-bottom: 15px;
+        }
+
+        .guest-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .guest-box p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .guest-box h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 5px;
+        }
+
+        .btn-open {
+            background: #d97706;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+            font-weight: 600;
+        }
+
+        .btn-open:hover {
+            background: #b45309;
+            transform: scale(1.05);
+        }
+
+        /* Main Content Style */
+        .main-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        section {
+            padding: 50px 25px;
+            text-align: center;
+        }
+
+        /* Hero / Invitation Section */
+        .hero {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #fff;
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .invitation-text {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* Event Cards (Akad & Resepsi Style) */
+        .event-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .event-card h3 {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .event-card p {
+            font-size: 0.9rem;
+            color: #f8fafc;
+            margin: 8px 0;
+        }
+
+        .event-card i {
+            color: #fbbf24;
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .btn-map-white {
+            display: inline-block;
+            margin-top: 10px;
+            background: #fbbf24;
+            color: #0f172a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Menu Card Section */
+        .menu-card {
+            background: #fdfbf7;
+            border: 1px solid #fef3c7;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            color: #b45309;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .menu-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #25d366;
+            color: #fff;
+            padding: 12px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-order:hover {
+            background: #1ebe5d;
+        }
+
+        /* RSVP & Wishes Section */
+        .rsvp-section {
+            background: #f1f5f9;
+            text-align: left;
+        }
+
+        .rsvp-section h2 {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #b45309;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #b45309;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #92400e;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER SECTION -->
+    <div id="cover">
+        <div class="cover-content">
+            <h4>UNDANGAN SPESIAL</h4>
+            <h1>Pernikahan</h1>
+            <h1>Rasa & Dahaga</h1>
+            <div class="guest-box">
+                <p>Kepada Yth. Tamu Undangan</p>
+                <h3 id="guest-name">Teman-teman Sekalian</h3>
+            </div>
+            <button class="btn-open" onclick="openInvitation()">
+                <i class="fa-solid fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container" id="mainContent" style="display: none;">
+        
+        <!-- HERO / INVITATION TEXT SECTION -->
+        <section class="hero">
+            <h4>Perpaduan antara</h4>
+            <h2>Es Teh</h2>
+              <h2>&</h2>
+                <h2>Telur Gulung</h2>
+            <p class="invitation-text">
+                <em>"Bukan sekadar pertemuan antara dinginnya es dan hangatnya minyak, melainkan takdir rasa yang dipertemukan demi mengakhiri dahaga dan kekosongan perut umat manusia."</em>
+            </p>
+            <p class="invitation-text">
+                Kepada Bapak/Ibu/Teman-teman sekalian, kami sekeluarga mengundang Anda untuk hadir dan menyaksikan penyatuan suci di lidah dalam acara <strong>"Resepsi Perut Kenyang & Hati Senang"</strong>.
+            </p>
+
+            <!-- AKAD SECTION -->
+            <div class="event-card">
+                <h3><i class="fa-solid fa-ring"></i> Akad Mempelai Es Teh Qoe</h3>
+                <p><i class="fa-solid fa-calendar-days"></i> <strong>Tanggal:</strong> Setiap Hari</p>
+                <p><i class="fa-solid fa-clock"></i> <strong>Jam:</strong> 07.00 - 17.00 WIB</p>
+                <p><i class="fa-solid fa-location-dot"></i> <strong>Lokasi:</strong> Es Teh Qoe Samping Sekolah Sjakhyakirti</p>
+                <a href="https://maps.app.goo.gl/YkoS6FMgwFwNjCWx8?g_st=ac" target="_blank" class="btn-map-white"><i class="fa-solid fa-map-location-dot"></i> Lihat Lokasi Akad</a>
+            </div>
+
+            <!-- RESEPSI SECTION -->
+            <div class="event-card">
+                <h3><i class="fa-solid fa-utensils"></i> Resepsi Mempelai Telur Gulung</h3>
+                <p><i class="fa-solid fa-calendar-days"></i> <strong>Tanggal:</strong> Setiap Hari</p>
+                <p><i class="fa-solid fa-clock"></i> <strong>Jam:</strong> 10.00 - 20.30 WIB</p>
+                <p><i class="fa-solid fa-location-dot"></i> <strong>Lokasi:</strong> Depan Alfamart Makrayu</p>
+                <a href="https://maps.app.goo.gl/ykFQLPDsg3f76bRU6?g_st=ac" target="_blank" class="btn-map-white"><i class="fa-solid fa-map-location-dot"></i> Lihat Lokasi Resepsi</a>
+            </div>
+
+            <p class="invitation-text" style="margin-top: 25px; margin-bottom: 0;">
+                Saksikan kesempurnaan cinta antara gurihnya gulungan telur yang bersanding mesra dengan manisnya tetesan es teh. Datang ya, jangan lupa kasih "sumbangan" (beli ya) agar rumah tangga perut kita tetap harmonis! 🤭✨
+            </p>
+        </section>
+
+        <!-- MENU SECTION -->
+        <section style="background: #fff;">
+            <h2 style="font-size: 1.6rem; color: #1e293b; margin-bottom: 8px;">Daftar Mahar & Menu</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 25px;">Pilih mahar terbaikmu untuk mempererat tali silaturahmi rasa!</p>
+
+            <!-- Menu 1 -->
+            <div class="menu-card">
+                <img src="https://lh3.googleusercontent.com/d/17mIOukBq_EoLIya_2YOx43aNCuN6NnKl" alt="Telur Gulung Small" class="menu-img">
+                <h3>Telur Gulung (Porsi Small)</h3>
+                <div class="menu-price">Rp 8.000 (Isi 5 Tusuk)</div>
+                <p>Cinta kilat yang pas di kantong, gurihnya meresap hingga ke lubuk hati yang paling dalam.</p>
+                <a href="https://wa.me/628988833816?text=Halo,%20saya%20mau%20hadir%20di%20resepsi%20dan%20pesan%20Telur%20Gulung%20Porsi%20Small%20(5%20tusuk)%20seharga%208K%20dong!" target="_blank" class="btn-order">
+                    <i class="fa-brands fa-whatsapp"></i> Beri Mahar Small (8K)
+                </a>
+            </div>
+
+            <!-- Menu 2 -->
+            <div class="menu-card">
+                <img src="https://lh3.googleusercontent.com/d/17mIOukBq_EoLIya_2YOx43aNCuN6NnKl" alt="Telur Gulung Medium" class="menu-img">
+                <h3>Telur Gulung (Porsi Medium)</h3>
+                <div class="menu-price">Rp 15.000 (Isi 10 Tusuk)</div>
+                <p>Komitmen jangka panjang yang bakal bikin hari-harimu penuh warna dan perut membuncit bahagia.</p>
+                <a href="https://wa.me/6289684342104?text=Halo,%20saya%20mau%20hadir%20di%20resepsi%20dan%20pesan%20Telur%20Gulung%20Porsi%20Medium%20(10%20tusuk)%20seharga%2015K%20dong!" target="_blank" class="btn-order">
+                    <i class="fa-brands fa-whatsapp"></i> Beri Mahar Medium (15K)
+                </a>
+            </div>
+
+            <!-- Menu 3 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=400" alt="Es Teh" class="menu-img">
+                <h3>Es Teh Qoe</h3>
+                <div class="menu-price">Mulai dari Rp 5.000</div>
+                <p>Kesegaran hakiki penyejuk jiwa, melunturkan segala kerisauan duniawi dalam sekali teguk.</p>
+                <a href="https://wa.me/6289684342104?text=Halo,%20saya%20mau%20pesan%20Es%20Teh%20Qoe%20dong!" target="_blank" class="btn-order">
+                    <i class="fa-brands fa-whatsapp"></i> Pesan Es Teh (Mulai 5K)
+                </a>
+            </div>
+
+            <!-- Menu 4 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&q=80&w=400" alt="Es Jeruk" class="menu-img">
+                <h3>Es Jeruk Segar</h3>
+                <div class="menu-price">Mulai dari Rp 5.000</div>
+                <p>Manis asamnya bagaikan dinamika kehidupan asmara yang bikin mata melek seketika.</p>
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20Es%20Jeruk%20Segar%20dong!" target="_blank" class="btn-order">
+                    <i class="fa-brands fa-whatsapp"></i> Pesan Es Jeruk (Mulai 5K)
+                </a>
+            </div>
+
+            <!-- Menu 5 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&q=80&w=400" alt="Es Sachet" class="menu-img">
+                <h3>Aneka Es Sachet</h3>
+                <div class="menu-price">Mulai dari Rp 5.000</div>
+                <p>Pilihan praktis penuh rasa nostalgia yang siap menghangatkan (atau mendinginkan) suasana.</p>
+                <a href="https://wa.me/62889684342104?text=Halo,%20saya%20mau%20pesan%20Aneka%20Es%20Sachet%20dong!" target="_blank" class="btn-order">
+                    <i class="fa-brands fa-whatsapp"></i> Pesan Es Sachet (Mulai 5K)
+                </a>
+            </div>
+        </section>
+
+        <!-- RSVP & WISHES SECTION (LANGSUNG KE WHATSAPP) -->
+        <section class="rsvp-section">
+            <h2>Buku Tamu & Amplop Digital</h2>
+            <form id="rsvpForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>Nama Anda</label>
+                    <input type="text" id="nameInput" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Konfirmasi Kehadiran</label>
+                    <select id="attendanceInput" required>
+                        <option value="Hadir & Siap Bawa Pulang Mahar Medium">Hadir & Siap Bawa Pulang Mahar Medium</option>
+                        <option value="Hadir Cuma Mau Nyicip Es Teh Doang">Hadir Cuma Mau Nyicip Es Teh Doang</option>
+                        <option value="Hadir Dalam Doa Karena Tanggal Tua">Hadir Dalam Doa Karena Tanggal Tua</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Doa & Ucapan untuk Mempelai</label>
+                    <textarea id="messageInput" rows="3" placeholder="Tulis ucapan dan doa kocakmu..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Kirim Konfirmasi ke WhatsApp Pemilik Lapak</button>
+            </form>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2026 Dibuat oleh Santika. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        // Ambil nama tamu dari URL (Contoh: ?to=Budi)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name').innerText = decodeURIComponent(guestName);
+            document.getElementById('nameInput').value = decodeURIComponent(guestName);
+        }
+
+        const cover = document.getElementById('cover');
+        const mainContent = document.getElementById('mainContent');
+
+        function openInvitation() {
+            cover.style.transform = 'translateY(-100%)';
+            cover.style.opacity = '0';
+            setTimeout(() => {
+                cover.style.display = 'none';
+            }, 1000);
+            
+            mainContent.style.display = 'block';
+        }
+
+        // Fungsi Kirim Buku Tamu Langsung ke WhatsApp Anda
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('nameInput').value;
+            const attendance = document.getElementById('attendanceInput').value;
+            const message = document.getElementById('messageInput').value;
+
+            // Ganti nomor di bawah dengan nomor WhatsApp Anda (Awali dengan 62)
+            const nomorAdmin = "628988833816"; 
+
+            const text = `Halo Admin, saya mengirimkan konfirmasi dari undangan web:\n\n*Nama:* ${name}\n*Kehadiran:* ${attendance}\n*Ucapan/Doa:* ${message}`;
+            const encodedText = encodeURIComponent(text);
+            
+            window.open(`https://wa.me/${nomorAdmin}?text=${encodedText}`, '_blank');
+        }
+    </script>
+</body>
+</html>
